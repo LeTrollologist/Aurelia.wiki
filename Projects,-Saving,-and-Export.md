@@ -1,6 +1,6 @@
 <html>
 <body>
-<!--StartFragment--><html><head></head><body><div><div></div><div><div><h1><span>Projects, Saving, and Export</span></h1><p><span><span>Keep the editable source. Deliver the image you need.</span></span></p><p><span>Aurelia is designed around a native project format that preserves the structure of your artwork, alongside export options for sharing, publishing, and distributing finished work.</span></p><h2><span>Native Project Format</span></h2><p><span>Aurelia uses the </span><code><span>.aur</span></code><span> extension for its native project files.</span></p><p><span>Unlike flattened image formats, an Aurelia project preserves document information needed for continued editing, including its layer structure and supported document properties.</span></p><div><div>
+<!--StartFragment--><html><head></head><body><div><div></div><div><div><p><span><span>Keep the editable source. Deliver the image you need.</span></span></p><p><span>Aurelia is designed around a native project format that preserves the structure of your artwork, alongside export options for sharing, publishing, and distributing finished work.</span></p><h2><span>Native Project Format</span></h2><p><span>Aurelia uses the </span><code><span>.aur</span></code><span> extension for its native project files.</span></p><p><span>Unlike flattened image formats, an Aurelia project preserves document information needed for continued editing, including its layer structure and supported document properties.</span></p><div><div>
 Property | Details
 -- | --
 Extension | .aur
