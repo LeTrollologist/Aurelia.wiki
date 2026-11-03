@@ -8,7 +8,7 @@
 
 [Repository](https://github.com/LeTrollologist/Aurelia) · [Releases](https://github.com/LeTrollologist/Aurelia/releases) · [Report an issue](https://github.com/LeTrollologist/Aurelia/issues)
 
-![Aurelia](https://raw.githubusercontent.com/LeTrollologist/Aurelia/main/assets/banner.png)
+![Aurelia](https://raw.githubusercontent.com/LeTrollologist/Aurelia/main/assets/banner.svg)
 
 *Make room for the work. Keep control of the craft.*
 
