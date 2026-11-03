@@ -2,7 +2,7 @@
 
 # A U R E L I A
 
-### THE LUMINOUS ARCHIVE
+### THE GOLDEN GRAPHICS STUDIO
 
 **A creative instrument for illustration, image-making, and frame animation.**
 
