@@ -1,53 +1,66 @@
 # Command-Line Reference
 
-The packaged executable (`aurelia.exe`) and Cargo-built application (`aurelia-app.exe`) expose command-line operations.
+*Aurelia can open, inspect, and export documents from the command line.*
 
-## Launch
+The packaged executable is `aurelia.exe`. A Cargo source build may produce `aurelia-app.exe`.
+
+## Launch the studio
 
 ```powershell
-aurelia.exe
+.\aurelia.exe
 ```
 
-Open a file immediately:
+Open a file directly:
 
 ```powershell
-aurelia.exe "C:\Artwork\piece.aur"
+.\aurelia.exe "C:\Artwork\study.aur"
 ```
 
 ## Shell integration
 
-Register the Windows Explorer **Open with Aurelia** entry:
+Register the Explorer context-menu entry:
 
 ```powershell
-aurelia.exe --register-shell
+.\aurelia.exe --register-shell
 ```
 
 Remove the entry:
 
 ```powershell
-aurelia.exe --unregister-shell
+.\aurelia.exe --unregister-shell
 ```
 
-## Export without opening the studio
+## Headless export
+
+Export a project or image without starting the UI:
 
 ```powershell
-aurelia.exe export "input.aur" -o "output.png" --format png
+.\aurelia.exe export "C:\Artwork\study.aur" -o "C:\Artwork\study.png" --format png
 ```
 
-Supported CLI format values are `png`, `jpg`, and `webp`.
+Supported format arguments documented by the README:
 
-## Inspect a project or image
+- `png`
+- `jpg`
+- `webp`
+
+## Inspect a document
 
 ```powershell
-aurelia.exe inspect "input.aur"
+.\aurelia.exe inspect "C:\Artwork\study.aur"
 ```
 
-The inspection command prints canvas dimensions, active layer, theme, and the full layer stack.
+The inspect command prints canvas dimensions, active layer, theme, and the layer stack.
 
 ## Help
 
 ```powershell
-aurelia.exe --help
+.\aurelia.exe --help
 ```
 
-Use the help output from the exact binary you are running as the final authority if command options change in a later release.
+## Notes
+
+- Quote paths containing spaces.
+- Use absolute paths in scripts when the working directory may vary.
+- Keep the original `.aur` file when using headless export.
+- Confirm output paths and formats before running batch operations.

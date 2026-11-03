@@ -1,52 +1,65 @@
-# Aurelia Wiki
+<div align="center">
 
-**Aurelia** is a local-first digital illustration and frame-animation studio built in Rust.
+# A U R E L I A
 
-This wiki is the user and technical documentation companion to the [Aurelia repository](https://github.com/LeTrollologist/Aurelia). It expands on the README with focused guides and reference pages.
+### THE LUMINOUS ARCHIVE
 
-> **Current release:** v2.0.0  
-> **Validated platform:** Windows 10 / 11, x86-64  
-> **Project format:** AUR v1 (`.aur`)  
-> **License:** GNU GPL-3.0
+**A creative instrument for illustration, image-making, and frame animation.**
 
-## Start here
+[Repository](https://github.com/LeTrollologist/Aurelia) · [Releases](https://github.com/LeTrollologist/Aurelia/releases) · [Report an issue](https://github.com/LeTrollologist/Aurelia/issues)
 
-### Using Aurelia
-- [Installation](Installation)
-- [Quick Start](Quick-Start)
-- [Workspace Overview](Workspace-Overview)
-- [Drawing and Painting](Drawing-and-Painting)
-- [Layers and Compositing](Layers-and-Compositing)
-- [Selections](Selections)
-- [Transform Studio](Transform-Studio)
-- [Animation Timeline](Animation-Timeline)
-- [Projects, Saving, and Export](Projects-Saving-and-Export)
-- [Keyboard Shortcuts](Keyboard-Shortcuts)
-- [Command-Line Reference](Command-Line-Reference)
+![Aurelia](https://raw.githubusercontent.com/LeTrollologist/Aurelia/main/assets/banner.png)
 
-### Technical reference
-- [Architecture](Architecture)
-- [Project File Format](Project-File-Format)
-- [Privacy and Data Handling](Privacy-and-Data-Handling)
-- [Release Integrity](Release-Integrity)
-- [Troubleshooting](Troubleshooting)
-- [Roadmap](Roadmap)
+*Make room for the work. Keep control of the craft.*
 
-## What Aurelia provides
+</div>
 
-- Raster illustration tools, including brush, pencil, watercolor, chalk, spray, smudge, gradients, and erasers.
-- Layered documents with nested groups, alpha lock, clipping masks, and non-destructive adjustment layers.
-- Selection tools, perspective guides, symmetry, grids, and rulers.
-- Affine, perspective-quad, bicubic-mesh, and thin-plate-spline transforms.
-- Text layers and imported system or user-provided fonts.
-- A frame-animation timeline with playback, frame management, and onion skinning.
-- PNG, JPEG, and WebP image export, plus animation and sprite-sheet workflows.
-- Offline project storage and local recovery features.
+---
 
-## Important platform note
+> **Aurelia is a local-first digital illustration and animation studio built in Rust.** It brings a responsive raster workspace, a practical toolset, non-destructive operations, and local project ownership into one Windows-native application.
 
-The current desktop application host uses Win32 and GDI. Windows 10/11 x86-64 is the validated runtime target. Several internal crates are platform-agnostic, but that does **not** mean the current desktop application is already available on Linux or macOS.
+## Enter the atelier
 
-## Documentation policy
+| | |
+|:--|:--|
+| **[Begin here](Start-Here)** | A guided route from installation to your first saved project. |
+| **[The workspace](Workspace-Overview)** | Learn the canvas, docks, tools, and studio layout. |
+| **[Drawing & painting](Drawing-and-Painting)** | Brushes, pencils, pigments, gradients, and stroke control. |
+| **[Layers & compositing](Layers-and-Compositing)** | Organize artwork and work with masks and adjustments. |
+| **[Transform Studio](Transform-Studio)** | Reshape artwork with affine, perspective, mesh, and TPS tools. |
+| **[Animation](Animation-Timeline)** | Build frame sequences and preview motion. |
+| **[Technical reference](Architecture)** | Explore the Rust crates, renderer, and project format. |
 
-The wiki describes behavior documented for the current release. Planned or deferred capabilities are labelled as such. For the authoritative release notes and implementation status, consult the repository's [README](https://github.com/LeTrollologist/Aurelia#readme) and [roadmap](https://github.com/LeTrollologist/Aurelia/blob/main/ROADMAP.md).
+## The studio, at a glance
+
+- **A focused raster workspace.** Draw directly in the viewport with a collection of expressive tools.
+- **A layered workflow.** Nested groups, alpha lock, clipping masks, adjustment layers, and layer raster masks.
+- **Precision when it matters.** Perspective guides, symmetry, rulers, grids, and four transform modes.
+- **Motion in the same workspace.** A frame timeline, playback, and onion skinning.
+- **Your files stay local.** No telemetry, analytics, cloud sync, or background network requests.
+
+## Release and platform
+
+| Item | Current project reference |
+|:--|:--|
+| Release shown in repository README | `v3.0.0` |
+| Validated desktop target | Windows 10 / 11, x86-64 |
+| Implementation | Rust, Win32 + GDI host, `egui` UI |
+| Native project extension | `.aur` |
+| Legacy project compatibility | `.hcv` v2–v5 readable |
+| License | GNU GPL-3.0 |
+
+Always use the [latest GitHub release](https://github.com/LeTrollologist/Aurelia/releases) for the current download. The README and release assets are authoritative if the wiki and a release ever disagree.
+
+## The Aurelia principle
+
+Aurelia is designed around a simple idea: creative work should remain yours, understandable, and accessible without depending on a remote service. The application works offline, stores projects on your machine, and keeps its core rendering and document systems in native Rust crates.
+
+---
+
+<div align="center">
+
+**THE LUMINOUS ARCHIVE**  
+*Documentation for Aurelia · Maintained alongside the project*
+
+</div>

@@ -1,48 +1,57 @@
 # Release Integrity
 
-Aurelia releases are built and packaged locally. The project intentionally does not rely on GitHub Actions for its release pipeline.
+*Know what you downloaded.*
 
-## Published artifacts
+Aurelia distributes a Windows installer and a portable archive. Releases include a SHA-256 manifest.
 
-The release process documents these distribution artifacts:
+## Release assets
 
-- Windows x86-64 ZIP archive.
-- Windows x86-64 VPack archive.
-- Publisher public key.
-- SHA-256 checksums.
-- Release notes.
-- Security audit summary and VirusTotal summary.
+The release process produces:
 
-## Verify a ZIP checksum
+- `Aurelia-Setup-<version>.exe`
+- `Aurelia-v<version>-win64.zip`
+- `SHA256SUMS.txt`
+- Release notes and local release records
 
-On Windows, use `certutil`:
+## Verify hashes
 
-```powershell
-certutil -hashfile aurelia-v2.0.0-windows-x86_64.zip SHA256
-```
-
-Compare the output with the corresponding value in `SHA256SUMS.txt`.
-
-## Verify a VPack archive
+From PowerShell, calculate the hash of a downloaded file:
 
 ```powershell
-vpack test aurelia-v2.0.0-windows-x86_64.vpack
+Get-FileHash .\Aurelia-v<version>-win64.zip -Algorithm SHA256
 ```
 
-The VPack verification path checks CRC-32 integrity and the Ed25519 digital signature.
+Compare the resulting hash with the matching entry in `SHA256SUMS.txt`.
+
+Repeat for the installer if you downloaded it.
+
+A matching SHA-256 hash confirms that the file matches the published manifest. It does not independently prove who built the file or that the source code is free of defects.
 
 ## Release pipeline
 
-The local release script is:
+The repository documents a staged local release pipeline:
 
-```powershell
-python scripts/pipeline.py v2.0.0 --no-publish
-```
+1. Preflight
+2. Version
+3. Build
+4. Test
+5. Package
+6. Verify
+7. Publish
+8. Ship
 
-This builds, tests, audits, packages, and signs without publishing. The full publishing pipeline is documented in [`RELEASE_PROCESS.md`](https://github.com/LeTrollologist/Aurelia/blob/main/RELEASE_PROCESS.md).
+The pipeline records asset hashes and test summaries. It checks packaged artifacts before publication.
 
-## VirusTotal
+## Local release engineering
 
-The release process supports VirusTotal scanning. An API key can be supplied through `VIRUSTOTAL_API_KEY`; without one, the pipeline generates VirusTotal GUI permalinks based on SHA-256 digests.
+The release process is run on the maintainer's machine. GitHub hosts source and release artifacts; it is not the build runner.
 
-A VirusTotal result is an additional scan signal, not a mathematical guarantee that a binary is harmless.
+## Signing status
+
+VPack packaging and Ed25519 signing were retired in the v2.1.0 roadmap entry. The current release model uses a portable archive, installer, and SHA-256 manifest. The roadmap also identifies code-signing certification as deferred work.
+
+## Official sources
+
+- [GitHub Releases](https://github.com/LeTrollologist/Aurelia/releases)
+- [Release Process](https://github.com/LeTrollologist/Aurelia/blob/main/RELEASE_PROCESS.md)
+- [Security Policy](https://github.com/LeTrollologist/Aurelia/blob/main/SECURITY.md)

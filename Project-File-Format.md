@@ -1,29 +1,50 @@
 # Project File Format
 
-## AUR v1
+*The native document is designed to remain on your machine.*
 
-Aurelia v2.0.0 uses `.aur` as its native project extension.
+## Native extension
 
-The format is identified by the four-byte signature:
+Aurelia's native project extension is `.aur`.
+
+The repository roadmap records the format signature as:
 
 ```text
 AUR\x01
 ```
 
-The project data is Deflate-compressed. The `.aur` format is the canonical save format for current releases.
+The project is a compressed binary archive. The current README identifies AUR v2 persistence for layer raster masks. Treat the exact version and field layout as implementation details that may evolve.
 
-## Legacy Hollow Canvas files
+## Version compatibility
 
-The v2.0.0 release retains read compatibility for legacy `.hcv` project versions 2 through 5. This is a migration path for existing projects from the former product name.
+The repository records the following compatibility direction:
 
-New saves use `.aur`; the application does not need to keep the old extension for new work.
+| Format | Status |
+|:--|:--|
+| AUR v1 | Earlier Aurelia project format |
+| AUR v2 | Current README references v2 persistence for layer raster masks |
+| HCV v2–v5 | Legacy Hollow Canvas projects remain readable |
 
-## File safety
+The format should be treated as versioned. Do not edit archive internals manually unless you are deliberately working on the serializer.
 
-Project writes use a temporary file and rename operation to reduce the risk of leaving a partially written project after an interrupted save.
+## Serialization ownership
 
-## Format evolution
+The `aurelia-io` crate owns binary project serialization and parsing. Core document structures live in `aurelia-core`.
 
-The current roadmap identifies layer raster masks as a future feature that would require an AUR v2 format revision while retaining AUR v1 fallback support. Until that work ships, AUR v1 is the current documented format.
+## Save behaviour
 
-For implementation-level details, inspect the `aurelia-io` crate in the [repository](https://github.com/LeTrollologist/Aurelia/tree/main/crates/aurelia-io).
+The application writes to a temporary project file before renaming it over the target. This reduces the chance of leaving a partially written project when a save is interrupted.
+
+## Migration guidance
+
+- Keep an untouched copy of valuable legacy `.hcv` projects before opening them in a newer release.
+- Save migrated work as `.aur`.
+- Do not rename an `.hcv` extension to `.aur` manually. Let Aurelia read and save the document.
+- Keep the original until the converted project has been reopened and checked.
+
+## Important distinction
+
+An exported PNG, JPEG, or WebP is not a replacement for the editable `.aur` project. Exports flatten the document into a delivery image.
+
+## Source of truth
+
+The repository implementation and release notes are authoritative for the exact schema. This wiki intentionally avoids inventing undocumented binary field layouts.

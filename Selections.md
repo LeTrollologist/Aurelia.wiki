@@ -1,32 +1,50 @@
-# Selections
+# Selections and Masks
 
-Aurelia includes several ways to isolate parts of a canvas.
+*Isolate an area without losing control of the whole image.*
+
+Selections define where an operation is allowed to affect the canvas. Masks preserve that boundary as editable document data.
 
 ## Selection tools
 
-| Tool | Shortcut |
-|---|---:|
-| Magic Wand / fuzzy selection | `W` |
-| Marquee selection | `M` |
-| Lasso selection | `L` |
-| Selection Brush | `Q` |
-| Selection Eraser | `Shift+Q` |
+| Tool | Shortcut | Description |
+|:--|:--:|:--|
+| Marquee | `M` | Rectangular selection |
+| Lasso | `L` | Freeform selection |
+| Magic Wand | `W` | Fuzzy selection based on sampled colour |
+| Selection Brush | `Q` | Paint selection coverage |
+| Selection Eraser | `Shift+Q` | Erase selection coverage |
 
-The Selection Brush paints directly into an 8-bit alpha selection mask. Its overlay is displayed as a live ruby quick mask.
+## Selection operations
 
-## Selection commands
+Aurelia's selection system includes operations such as selecting all, deselecting, inverting, and intersecting with layer alpha.
 
-- Select all: `Ctrl+A`
-- Deselect: `Ctrl+D` or `Esc`
-- Fill active selection: `Shift+F5` or `Alt+Backspace`
-- Invert colors: `Ctrl+I`
+| Action | Shortcut |
+|:--|:--|
+| Select all | `Ctrl+A` |
+| Deselect | `Ctrl+D` or `Esc` |
+| Intersect with layer alpha | Select menu |
 
-Aurelia also supports selection intersection and selecting from a layer's alpha.
+## Selection brush
 
-## Selection behavior
+The selection brush paints directly into an 8-bit alpha mask. Brush dynamics and hardness falloff control the selection edge. A ruby quick-mask overlay provides visual feedback.
 
-Selections constrain applicable painting and editing operations. The exact set of operations affected depends on the active tool or command.
+## Layer raster masks
 
-## Planned work
+A selection can be turned into a per-layer raster mask. The mask can be enabled, inverted, or removed. It modifies compositing alpha without deleting the original pixel data.
 
-The roadmap lists selection combine modes (Replace, Union, Subtract, Intersect) for new selections as planned. Do not confuse that planned selection-creation workflow with the already-shipped ability to intersect a selection with layer alpha.
+This is useful when you want to:
+
+- Restrict paint to a shape.
+- Preserve a selection for later revisions.
+- Hide part of a layer without erasing it.
+- Refine a cutout while keeping the source artwork intact.
+
+## Selection versus mask
+
+A selection is an active editing boundary. A layer mask is document state attached to a layer. Use a selection for a temporary operation; use a mask when the boundary should remain editable.
+
+## Related pages
+
+- [Layers and Compositing](Layers-and-Compositing)
+- [Drawing and Painting](Drawing-and-Painting)
+- [Keyboard Shortcuts](Keyboard-Shortcuts)

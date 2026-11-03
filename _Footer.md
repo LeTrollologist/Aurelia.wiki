@@ -1,5 +1,13 @@
 ---
 
-[Aurelia repository](https://github.com/LeTrollologist/Aurelia) · [Releases](https://github.com/LeTrollologist/Aurelia/releases) · [Report an issue](https://github.com/LeTrollologist/Aurelia/issues)
+<div align="center">
 
-*Documentation for Aurelia v2.0.0. Features and platform support may change in later releases.*
+**AURELIA · THE LUMINOUS ARCHIVE**
+
+*Make room for the work. Keep control of the craft.*
+
+[Repository](https://github.com/LeTrollologist/Aurelia) · [Releases](https://github.com/LeTrollologist/Aurelia/releases) · [Issues](https://github.com/LeTrollologist/Aurelia/issues)
+
+<sub>Documentation is version-aware. The repository README, source, and release notes take precedence when details change.</sub>
+
+</div>

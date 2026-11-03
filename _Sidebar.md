@@ -1,29 +1,44 @@
-**Aurelia Wiki**
+<div align="center">
 
-- [Home](Home)
+# ✦ A U R E L I A
+<sub>THE LUMINOUS ARCHIVE</sub>
 
-**Getting Started**
-- [Installation](Installation)
-- [Quick Start](Quick-Start)
-- [Workspace Overview](Workspace-Overview)
+</div>
 
-**User Guide**
-- [Drawing and Painting](Drawing-and-Painting)
-- [Layers and Compositing](Layers-and-Compositing)
-- [Selections](Selections)
-- [Transform Studio](Transform-Studio)
-- [Animation Timeline](Animation-Timeline)
-- [Projects, Saving, and Export](Projects-Saving-and-Export)
+---
 
-**Reference**
-- [Keyboard Shortcuts](Keyboard-Shortcuts)
-- [Command-Line Reference](Command-Line-Reference)
-- [Project File Format](Project-File-Format)
+**THE ATELIER**
+- [[Home]]
+- [[Start Here]]
+- [[Installation]]
+- [[Quick Start]]
+- [[Workspace Overview]]
 
-**Project**
-- [Architecture](Architecture)
-- [Privacy and Data Handling](Privacy-and-Data-Handling)
-- [Release Integrity](Release-Integrity)
-- [Troubleshooting](Troubleshooting)
-- [FAQ](FAQ)
-- [Roadmap](Roadmap)
+**THE CANVAS**
+- [[Drawing and Painting]]
+- [[Layers and Compositing]]
+- [[Selections]]
+- [[Transform Studio]]
+- [[Typography and Text]]
+
+**THE MOTION STUDIO**
+- [[Animation Timeline]]
+- [[Projects, Saving, and Export]]
+
+**THE CRAFT**
+- [[Keyboard Shortcuts]]
+- [[Command Line Reference]]
+- [[Architecture]]
+- [[Project File Format]]
+- [[Performance]]
+
+**THE ARCHIVE**
+- [[Privacy and Data Handling]]
+- [[Release Integrity]]
+- [[Troubleshooting]]
+- [[Roadmap]]
+- [[FAQ]]
+
+---
+
+<sub>[Repository](https://github.com/LeTrollologist/Aurelia) · [Releases](https://github.com/LeTrollologist/Aurelia/releases)</sub>

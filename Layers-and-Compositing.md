@@ -1,30 +1,35 @@
 # Layers and Compositing
 
-Aurelia uses a layered raster document model.
+*Build an image in deliberate passes.*
 
-## Layer organization
+Layers separate the parts of an image so they can be edited, reordered, hidden, or adjusted independently.
 
-The layer system supports:
+## Layer fundamentals
 
-- Nested layer groups.
-- Collapsible group trees.
-- Visibility and opacity inheritance from parent groups.
-- Group duplication and ungrouping.
-- Layer alpha lock.
-- Clipping masks.
-- Non-destructive adjustment layers.
+A layer contributes to the final composite according to its visibility, opacity, blend/composite behaviour, and position in the stack.
+
+Useful habits:
+
+- Give layers descriptive names.
+- Keep linework, base colour, shadows, and highlights separate when useful.
+- Group related layers once the stack becomes difficult to scan.
+- Save before destructive or complex edits.
+
+## Nested groups
+
+Aurelia supports hierarchical layer groups with collapsible trees. Group visibility and opacity inherit through ancestors. Groups can be duplicated or ungrouped.
 
 ## Alpha lock
 
-Alpha Lock protects the existing transparency of a layer. Painting is constrained by the layer's current alpha coverage.
+Alpha Lock protects the existing transparency of a layer. Painting changes the content of existing pixels without expanding the layer's opaque footprint.
 
 ## Clipping masks
 
-A clipping mask constrains a layer to the visible bounds of the underlying artwork. This is useful for adding shading, color, or texture without painting outside the base shape.
+A clipping mask constrains a layer to the visible bounds of the underlying art. It is useful for shading or texture that should remain within a base shape.
 
 ## Adjustment layers
 
-Adjustment layers affect layers beneath them during compositing without rewriting the underlying pixel data. Documented adjustments include:
+Adjustment layers apply non-destructive changes during compositing. The current toolset includes:
 
 - Brightness / Contrast
 - HSL
@@ -37,10 +42,18 @@ Adjustment layers affect layers beneath them during compositing without rewritin
 - Colorize
 - Pixelate
 - Motion Blur
-- Blur, sharpen, grain, vignette, and lens effects
+- Additional blur, sharpen, grain, vignette, and lens effects
 
-Some filters provide live previews and selection awareness.
+Adjustments affect the composite without rewriting the underlying base pixel data.
 
-## Current limitations
+## Layer raster masks
 
-The current raster representation is 8-bit sRGB. Per-layer raster masks and ICC / 16-bit color pipelines are not part of the shipped v2.0.0 feature set; consult the [Roadmap](Roadmap) for status.
+Aurelia supports per-layer 8-bit raster masks. Masks can be created from a selection and then enabled, inverted, or removed. During compositing, the mask scales layer alpha rather than erasing the underlying pixels.
+
+The current project README identifies AUR v2 persistence for raster masks. This is a non-destructive workflow: changing or removing the mask does not require reconstructing erased pixels.
+
+## Compositing performance
+
+The renderer reuses composite buffers and applies effects during the composite process. The repository README reports measured throughput using the renderer benchmark; actual results depend on canvas dimensions, layer count, effects, and hardware.
+
+See [Performance](Performance) and [Project File Format](Project-File-Format).

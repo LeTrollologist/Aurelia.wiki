@@ -1,57 +1,49 @@
 # Installation
 
-Aurelia v2.0.0 is distributed as a portable Windows application. It does not require a conventional installer.
+*Set up the studio on your machine.*
 
-## System requirements
+## Supported platform
 
-- Windows 10 or Windows 11
-- 64-bit x86-64 system
-- Rust 1.80+ only if building from source
-- VPack Archiver only if choosing the `.vpack` distribution
+The validated desktop runtime is **Windows 10 / 11, x86-64**. The application host uses Win32 and GDI. The internal core, renderer, I/O, and UI crates are separated from that host, but this does not mean a Linux or macOS desktop build is currently available.
 
-The current application host is Win32 + GDI. Linux and macOS are not validated runtime targets.
+## Choose a distribution
 
-## Download a release
+### Installer
 
-Open the [Aurelia Releases page](https://github.com/LeTrollologist/Aurelia/releases/latest) and download one of the Windows x86-64 packages.
+1. Open the [Aurelia Releases](https://github.com/LeTrollologist/Aurelia/releases) page.
+2. Download the latest `Aurelia-Setup-<version>.exe`.
+3. Run the installer. It installs per-user under `%LOCALAPPDATA%\Programs\Aurelia`.
+4. Choose whether to register `.aur` and legacy `.hcv` project associations.
+5. Launch Aurelia from the Start menu.
 
-### Option A: ZIP package
+The installer is designed to run without administrator privileges or a UAC prompt.
 
-1. Download `aurelia-v2.0.0-windows-x86_64.zip`.
-2. Extract it with Windows Explorer, or run:
-
-```powershell
-Expand-Archive -Path .\aurelia-v2.0.0-windows-x86_64.zip -DestinationPath .\Aurelia
-```
-
-3. Open the extracted folder and run `aurelia.exe`.
-
-### Option B: VPack package
-
-1. Download `aurelia-v2.0.0-windows-x86_64.vpack` and `aurelia-publisher.pub` from the release.
-2. Extract the archive:
+Silent installation:
 
 ```powershell
-vpack extract aurelia-v2.0.0-windows-x86_64.vpack
+.\Aurelia-Setup-<version>.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
 ```
 
-To choose an output directory:
+### Portable archive
+
+1. Download the latest `Aurelia-v<version>-win64.zip`.
+2. Extract it:
 
 ```powershell
-vpack extract aurelia-v2.0.0-windows-x86_64.vpack -o .\Aurelia\
+Expand-Archive -Path .\Aurelia-v<version>-win64.zip -DestinationPath .\Aurelia
 ```
 
-3. Optionally verify package integrity and signature:
+3. Run `Aurelia\aurelia.exe`.
 
-```powershell
-vpack test aurelia-v2.0.0-windows-x86_64.vpack
-```
+The portable distribution does not require the installer. Application preferences and recovery data are still stored under `%LOCALAPPDATA%\Aurelia`.
 
-4. Run `aurelia.exe`.
+### Build from source
 
-## Build from source
+Prerequisites:
 
-Install the Rust toolchain, clone the repository, and build the application:
+- Windows 10 / 11, 64-bit
+- Rust toolchain; Rust 1.80+ is the documented baseline, while the repository README records the toolchain used for its current release
+- Git
 
 ```powershell
 git clone https://github.com/LeTrollologist/Aurelia.git
@@ -60,8 +52,26 @@ cargo test --workspace
 cargo run --release -p aurelia-app
 ```
 
-The release README recommends Rust 1.80 or newer. The v2.0.0 release was built and verified with rustc 1.98.0.
+For a release-grade local check, use the repository's `make check` workflow.
+
+## Verify a release
+
+Every release includes `SHA256SUMS.txt`. Verify the downloaded archive or installer against the published manifest before use. See [Release Integrity](Release-Integrity).
+
+## Application data
+
+Aurelia stores preferences and autosave/recovery data under:
+
+```text
+%LOCALAPPDATA%\Aurelia
+```
+
+Project files and exported artwork are written to locations you choose.
 
 ## Updating
 
-Aurelia does not check for updates in the background. Download new versions from the official [GitHub Releases](https://github.com/LeTrollologist/Aurelia/releases) page. Review the release notes before replacing an existing copy.
+Download the newer release from GitHub. Aurelia does not perform background update checks. The application is offline by design.
+
+## Uninstalling
+
+Use Windows' installed-apps interface to remove the installer distribution. The portable archive can be removed by deleting its extracted directory. Review any project files you created separately; they are not application cache.

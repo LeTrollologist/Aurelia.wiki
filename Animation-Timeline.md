@@ -1,34 +1,53 @@
 # Animation Timeline
 
-Aurelia includes a frame-based animation timeline for creating and previewing short raster animations.
+*Give still artwork a sense of time.*
 
-## Timeline operations
+Aurelia includes a multi-frame timeline for frame-based animation and sprite workflows.
+
+## Timeline capabilities
 
 The timeline supports:
 
+- Play and pause preview.
+- Adjustable playback FPS.
+- Loop playback.
 - Add frames.
 - Duplicate frames.
 - Delete frames.
 - Reorder frames.
-- Play and pause preview.
-- Adjust playback FPS.
-- Loop playback.
-- Onion skinning with configurable previous/next frame counts and opacity.
+- Onion skinning.
+- Configurable previous/next ghost-frame counts and opacity.
 
 ## Frame navigation
 
 | Action | Shortcut |
-|---|---|
+|:--|:--|
+| Toggle onion skinning | `O` |
 | Previous frame | `[` |
 | Next frame | `]` |
-| Toggle onion skinning | `O` |
 
 ## Onion skinning
 
-Onion skinning displays neighboring frames as translucent references while editing the current frame. It helps maintain continuity between poses and drawings.
+Onion skinning displays neighbouring frames as translucent references. It helps maintain continuity in position, shape, and timing.
+
+Adjust the number of previous and next frames and their opacity to avoid visual clutter.
+
+## A simple animation pass
+
+1. Create the first frame.
+2. Establish the key pose.
+3. Add or duplicate a frame.
+4. Change the artwork for the next pose.
+5. Enable onion skinning.
+6. Continue through the sequence.
+7. Preview playback and adjust FPS.
+8. Save the native project.
 
 ## Export
 
-The repository documents animated GIF and PNG-sequence workflows, as well as configurable-grid sprite-sheet export. The standard image export path also supports PNG, JPEG, and WebP.
+The repository documents animated GIF and PNG sequence workflows, along with configurable sprite-sheet export. Check the current release UI and notes for exact export controls and supported settings.
 
-MP4, APNG, and animated WebP export are listed as deferred work in the current roadmap, not as shipped export formats.
+## Related pages
+
+- [Projects, Saving, and Export](Projects-Saving-and-Export)
+- [Keyboard Shortcuts](Keyboard-Shortcuts)

@@ -1,31 +1,54 @@
 # Privacy and Data Handling
 
-Aurelia is designed to work locally and offline.
+*Your artwork stays yours.*
+
+Aurelia is designed as a local-first desktop application.
 
 ## No telemetry
 
-The published privacy policy states that Aurelia does not collect or transmit personal information, usage statistics, diagnostic reports, telemetry, or crash logs.
+The repository privacy policy states that Aurelia does not collect or transmit:
+
+- Personal information
+- Usage statistics
+- Diagnostic reports
+- Crash logs
+- Analytics or tracking data
 
 ## Offline operation
 
-Aurelia does not initiate outbound network requests or connect to remote servers during normal application use. It has no analytics SDKs, advertising networks, tracking pixels, or cloud-storage integrations.
+Aurelia does not initiate outbound network requests during normal application use. It does not connect to remote servers or use cloud storage integrations.
+
+Updates are obtained manually from the official GitHub Releases page.
 
 ## Local file access
 
-File access is tied to user-initiated actions, including opening and saving projects, exporting artwork, and importing reference images. The privacy policy states that Aurelia does not scan or index unrelated directories.
+The application accesses files to fulfil user-initiated actions, including:
 
-## Where data is stored
+- Opening projects or images.
+- Saving project files.
+- Exporting artwork.
+- Loading reference images.
 
-Project files and exports remain where the user saves them. Preferences and autosave data are stored locally under:
+The privacy policy states that Aurelia does not scan or index files outside the directories selected by the user.
+
+## Local application data
+
+Preferences and autosave/recovery information are stored under:
 
 ```text
 %LOCALAPPDATA%\Aurelia
 ```
 
-## Updates
+Project files and exports remain at the paths selected by the user.
 
-Aurelia does not perform automatic background update checks. Updates are distributed through the official [GitHub Releases](https://github.com/LeTrollologist/Aurelia/releases) page.
+## Third-party services
 
-## Full policy
+The privacy policy states that the application does not include analytics SDKs, advertising networks, tracking pixels, or cloud storage integrations.
 
-See the repository's [PRIVACY.md](https://github.com/LeTrollologist/Aurelia/blob/main/PRIVACY.md) for the complete policy.
+## Security boundary
+
+Offline operation reduces network exposure, but it does not make every file safe. Only open files from sources you trust. Keep Windows and your system libraries updated.
+
+## Official policy
+
+See the repository's [PRIVACY.md](https://github.com/LeTrollologist/Aurelia/blob/main/PRIVACY.md) for the maintained policy text.

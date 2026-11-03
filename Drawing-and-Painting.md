@@ -1,40 +1,64 @@
 # Drawing and Painting
 
-Aurelia provides a raster painting toolset with pressure-aware input and stroke stabilization.
+*The tools of the atelier.*
+
+Aurelia is a raster illustration workspace. Its toolset ranges from direct pixel placement to simulated pigment behaviour and shape-based operations.
 
 ## Core tools
 
 | Tool | Shortcut | Purpose |
-|---|---:|---|
-| Brush | `B` | General painting |
-| Pencil | `P` | Hard-edged drawing |
-| Eraser | `E` | Remove pixels |
-| Watercolor | — | Wet-edge and falloff simulation |
-| Chalk | — | Grain dispersion |
-| Spray | — | Stochastic scatter |
-| Smudge | — | Directional velocity smear |
-| Linear Gradient | `G` | Linear color transition |
-| Radial Gradient | `G` | Radial color transition |
-| Dual-Color Vector Shapes | — | Shape drawing with primary and secondary colors |
-| Reference-layer Flood Fill | — | Fill using a reference layer |
-| Soft / Hard / Color-Target Eraser | — | Different erasing behaviors |
+|:--|:--:|:--|
+| Brush | `B` | Freehand painting with brush dynamics |
+| Pencil | `P` | Direct, crisp mark-making |
+| Eraser | `E` | Remove or reduce painted content |
+| Gradient | `G` | Linear and radial colour transitions |
+| Eyedropper | `I` or `Alt` + click | Sample a colour |
+| Move Layer | `V` | Move the active layer |
+| Magic Wand | `W` | Fuzzy colour selection |
 
-Tool-specific controls may vary by selected tool. This page intentionally avoids inventing parameter names that are not specified in the public reference.
+## Brush family
+
+The available toolset includes:
+
+- **Brush:** general-purpose freehand painting.
+- **Watercolor:** wet-edge and falloff simulation.
+- **Chalk:** grain dispersion.
+- **Spray:** stochastic particle scatter.
+- **Smudge:** directional velocity-based colour smear.
+- **Pencil:** crisp mark-making.
+- **Eraser:** soft, hard 1-bit, and colour-target modes.
+
+Dual-colour vector shapes and reference-layer flood fill are also part of the toolset.
+
+## Stroke quality
+
+Aurelia's stroke engine uses subpixel antialiasing and Catmull-Rom spline tangent curvature. Global stroke stabilization is available through S-level settings, from S-0 through S-7 Lazy Rope.
+
+Use lower stabilization for responsive, immediate marks. Increase it when smoother curves matter more than direct cursor tracking.
 
 ## Stylus input
 
-Aurelia samples pen input through Windows `WM_POINTER` and `GetPointerPenInfo`. Pressure affects brush size. Mouse drawing and velocity dynamics continue to work independently.
+On Windows, pen input is sampled through `WM_POINTER` and `GetPointerPenInfo`.
 
-Pen tilt is sampled, but tilt-aware brush dynamics are listed as planned work in the current roadmap. Do not assume tilt currently changes brush behavior.
+- Pressure can drive brush size.
+- Tilt-aware stroke width is implemented in the current codebase.
+- Mouse input remains available and is not replaced by the stylus path.
 
-## Stroke stabilization
+Actual behaviour depends on the pen hardware and Windows pointer data it supplies.
 
-The engine includes global stroke stabilization levels S-0 through S-7, described as Lazy Rope stabilization. The README also documents velocity dynamics and subpixel antialiasing.
+## Colour mixing
 
-## Color picking
+The floating mixing scratchpad opens with `F4`. It provides an off-canvas place to scribble, smudge pigments, and sample colours without modifying the main document or undo history.
 
-Press `I`, or hold `Alt` and click, to pick a color. Press `X` to swap primary and secondary colors.
+## Gradients and fills
 
-## Mixing scratchpad
+Linear and radial gradients are available. Reference-layer flood fill allows filling based on a reference layer rather than requiring the active paint layer to contain the boundary.
 
-Press `F4` to open the floating mixing scratchpad. It is intended for off-canvas color mixing, smudging, and eyedropper sampling without changing the main document or its history.
+## Tips
+
+- Separate linework and colour onto different layers.
+- Use a selection before applying broad edits.
+- Save a project before committing a complex transform.
+- Use the horizontal viewport flip (`H`) to review composition without altering pixel data.
+
+See [Layers and Compositing](Layers-and-Compositing), [Selections](Selections), and [Keyboard Shortcuts](Keyboard-Shortcuts).

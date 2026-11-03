@@ -1,37 +1,49 @@
 # Frequently Asked Questions
 
-## Is Aurelia a vector editor?
+## What is Aurelia?
 
-No. Aurelia is documented as a raster illustration and animation studio.
+Aurelia is a local-first digital illustration and frame-animation studio built in Rust.
 
-## Does Aurelia work offline?
+## Is Aurelia free and open source?
 
-Yes. The published privacy policy describes the application as fully offline, with no telemetry or outbound network requests during normal operation.
+Yes. The repository identifies the project as GNU GPL-3.0. Read the included license for the exact terms.
 
-## Is Linux or macOS supported?
+## Which operating systems are supported?
 
-Not by the current desktop application host. Windows 10/11 x86-64 is the validated target. Cross-platform support is deferred.
+Windows 10 / 11, x86-64 is the validated desktop target. Linux and macOS desktop support are not currently shipped.
 
-## Can I open old Hollow Canvas projects?
+## Does Aurelia need an internet connection?
 
-Aurelia v2.0.0 can read legacy `.hcv` project versions 2 through 5. New projects use `.aur`.
+No. Aurelia is designed to operate offline and does not perform background update checks or transmit telemetry.
+
+## Where are my projects stored?
+
+At the locations you choose. Aurelia's preferences and recovery data are stored under `%LOCALAPPDATA%\Aurelia`.
+
+## What is the native project format?
+
+`.aur`. Legacy `.hcv` v2–v5 projects are documented as readable.
+
+## Can I export images?
+
+The current README lists PNG, JPEG, and WebP export. Animation workflows include GIF, PNG sequence, and sprite-sheet output.
 
 ## Does Aurelia support animation?
 
-Yes. It includes a frame timeline with playback, FPS adjustment, looping, frame operations, and onion skinning. GIF and PNG-sequence workflows are documented.
+Yes. The timeline supports multiple frames, playback, FPS adjustment, loop playback, frame management, and onion skinning.
 
-## Can I export MP4 or animated WebP?
+## Can I use a drawing tablet?
 
-Not in the documented v2.0.0 release. Those formats are listed as deferred roadmap items.
+Aurelia samples Windows pointer pen input, including pressure and tilt data. Actual behaviour depends on the device and the data it provides.
 
-## Does Aurelia use the GPU?
+## Does Aurelia support PSD?
 
-The current desktop rendering path is a software renderer presented through Win32 + GDI. The README describes zero-allocation rendering and 60+ FPS viewport interaction; it does not describe a GPU-backed rendering requirement.
+PSD import/export is listed as deferred work in the repository roadmap. Do not assume it is supported.
 
-## Does Aurelia send crash reports?
+## Can I use Aurelia on Linux?
 
-No. The privacy policy states that Aurelia does not transmit crash logs or diagnostic reports.
+Not as a validated desktop application at present. The current host uses Win32 and GDI.
 
-## Where can I report a bug?
+## Where do I report a bug?
 
-Open an issue in the [Aurelia GitHub repository](https://github.com/LeTrollologist/Aurelia/issues). Include the Aurelia version, Windows version, steps to reproduce, and relevant project details. Do not attach private artwork unless you are comfortable sharing it.
+Use the [GitHub Issues](https://github.com/LeTrollologist/Aurelia/issues) page. Include the version, platform, and steps to reproduce.

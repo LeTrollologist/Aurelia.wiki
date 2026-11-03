@@ -1,62 +1,63 @@
 # Projects, Saving, and Export
 
-## Aurelia project files
+*Keep the editable source. Deliver the image you need.*
 
-Aurelia v2.0.0 saves projects in the binary `.aur` format, identified by the `AUR\x01` signature and stored using Deflate compression.
+## Native projects
 
-The current release can also read legacy Hollow Canvas `.hcv` project versions 2 through 5. New projects are saved as `.aur`.
+Aurelia's native project extension is `.aur`. The project format is a binary compressed archive with a versioned signature. The current repository describes AUR v2 persistence for layer raster masks; see [Project File Format](Project-File-Format).
+
+Legacy `.hcv` v2–v5 projects remain readable according to the repository roadmap.
 
 ## Save commands
 
 | Action | Shortcut |
-|---|---|
+|:--|:--|
 | Open project or image | `Ctrl+O` |
 | Save project | `Ctrl+S` |
 | Save project as | `Ctrl+Shift+S` |
 | Export image | `Ctrl+E` |
-| New canvas | `Ctrl+N` |
 
-Aurelia tracks the current project path and marks unsaved changes in the title bar. Closing a modified project prompts the user to Save, Discard, or Cancel.
+Aurelia tracks the active project path and displays a dirty marker when there are unsaved changes.
 
-## Save safety and recovery
+## Save safety
 
-The v2.0.0 release documents:
+The application includes:
 
-- Atomic project writes using a temporary file followed by rename.
-- Autosave recovery snapshots, by default every 120 seconds while there are dirty edits.
-- A recovery prompt on the next launch when a snapshot is available.
-- Recent-project persistence.
-- A bounded undo history.
+- An unsaved-changes prompt on close: Save, Discard, or Cancel.
+- Atomic temporary-file-then-rename writes.
+- Recent-project tracking.
+- Autosave snapshots for dirty documents.
+- A recovery prompt on the next launch when a recoverable snapshot exists.
 
-The undo system is limited to 50 steps and a 512 MiB memory budget by default. When the budget is reached, older snapshots are evicted first.
-
-Preferences and autosave data are stored under:
-
-```text
-%LOCALAPPDATA%\Aurelia
-```
+The documented default autosave interval is 120 seconds. Autosave is not a substitute for saving important work deliberately.
 
 ## Image export
 
-The image export dialog supports:
+The current README lists:
 
 - PNG
 - JPEG
 - WebP
 
-JPEG export flattens transparency against a white background. JPEG quality is configurable.
+JPEG export flattens transparency against white. JPEG quality is configurable in the export workflow.
 
-## Additional output workflows
+## Animation and sprite output
 
-The project also documents animated GIF, PNG-sequence, and sprite-sheet export. Sprite-sheet export supports configurable grid columns.
+The repository also documents animated GIF, PNG sequence, and sprite-sheet export. Sprite-sheet export supports configurable grid columns.
 
-## Windows Explorer integration
+## File associations
 
-Aurelia can register an **Open with Aurelia** context-menu entry for supported image formats and `.aur` projects. Use **File → Windows Context Menu Integration…**, or run:
+The Windows shell integration can register "Open with Aurelia" for supported image formats and project files. `.aur` and legacy `.hcv` associations are available.
 
-```powershell
-aurelia.exe --register-shell
-aurelia.exe --unregister-shell
-```
+## Good practice
 
-The integration is optional.
+- Keep the `.aur` source file.
+- Export a copy for sharing or publishing.
+- Use descriptive filenames and separate working files from final exports.
+- Keep a second copy of important project files outside the active working directory.
+
+## Related pages
+
+- [Project File Format](Project-File-Format)
+- [Installation](Installation)
+- [Release Integrity](Release-Integrity)

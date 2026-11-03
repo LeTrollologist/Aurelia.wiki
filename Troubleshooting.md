@@ -1,32 +1,60 @@
 # Troubleshooting
 
-## Aurelia does not launch
+*Practical checks for common problems.*
 
-1. Confirm that you are using the Windows x86-64 release.
-2. Extract the full ZIP or VPack archive before launching the executable.
-3. If using VPack, run `vpack test` to verify the package.
-4. Download a fresh copy from the official [Releases page](https://github.com/LeTrollologist/Aurelia/releases).
+## Aurelia does not start
 
-## A project appears to have unsaved changes
+1. Confirm that you are using Windows 10 or 11, 64-bit.
+2. Re-extract the portable archive or rerun the installer.
+3. Check that the executable has not been quarantined by security software.
+4. Try launching from PowerShell to capture any console output.
+5. Confirm that the downloaded release matches its published SHA-256 hash.
 
-Aurelia marks modified documents in the title bar. Use `Ctrl+S` to save to the current path or `Ctrl+Shift+S` to save elsewhere. Closing a modified document presents Save, Discard, and Cancel choices.
+## A project does not open
 
-## Recover work after an unexpected exit
+- Confirm that the file is a supported image or project.
+- Keep the original file unchanged and try opening a copy.
+- Legacy `.hcv` v2–v5 files are documented as readable, but a damaged archive may still fail.
+- Do not manually rename extensions to force compatibility.
 
-Aurelia creates autosave recovery snapshots for dirty edits, with a default interval of 120 seconds. On the next launch, it offers recovery when a snapshot is available. The autosave data is stored under `%LOCALAPPDATA%\Aurelia`.
+## A save does not appear where expected
 
-Autosave is a recovery aid, not a replacement for saving important work.
+- Use **Save As** (`Ctrl+Shift+S`) to confirm the destination.
+- Check the title bar for the active project path and unsaved marker.
+- Confirm that the destination directory is writable.
+- Avoid closing the application while a save is in progress.
 
-## Pen pressure is not responding
+## Recovered work appears after launch
 
-Aurelia reads pen data through the Windows pointer API. Confirm that Windows recognizes the device as a pen and that pressure is available to other Windows applications. Mouse input remains supported.
+Aurelia maintains autosave recovery snapshots for dirty documents. Review the recovery prompt carefully and save recovered work to a deliberate project path.
 
-Pen tilt is sampled, but tilt-aware brush dynamics are not listed as shipped in v2.0.0.
+## Stylus pressure or tilt is unavailable
 
-## Keyboard shortcuts type into a text field
+- Confirm that Windows recognizes the pen.
+- Check that the device supplies pressure or tilt data.
+- Test with another supported pen application to isolate device-level problems.
+- Remember that mouse input remains supported.
 
-This is expected while editing text. Global hotkeys are suspended during text-box editing so that shortcut letters are entered as text.
+## Performance is lower than expected
 
-## A feature is missing
+- Reduce the number of visible layers and expensive effects.
+- Check canvas dimensions.
+- Compare performance using a release build.
+- Run the renderer benchmark described in [Performance](Performance).
 
-Check the [Roadmap](Roadmap) and the release notes. In particular, cross-platform desktop support, ICC / 16-bit color management, PSD interchange, APNG, animated WebP, and MP4 export are not part of the documented v2.0.0 feature set.
+## The application asks for an update
+
+Aurelia does not perform automatic background update checks. Obtain releases manually from the official [GitHub Releases](https://github.com/LeTrollologist/Aurelia/releases) page.
+
+## Still stuck?
+
+Open a [GitHub issue](https://github.com/LeTrollologist/Aurelia/issues). Include:
+
+- Aurelia version.
+- Windows version.
+- Steps to reproduce.
+- Expected and actual behaviour.
+- Relevant error text or screenshots.
+- Whether the issue occurs with a new project.
+
+Do not attach private artwork unless you intend to share it publicly.
